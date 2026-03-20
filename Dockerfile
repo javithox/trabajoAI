@@ -1,4 +1,12 @@
-FROM ubuntu:latest
+FROM node:21
 LABEL authors="VA-Alumno"
 
-ENTRYPOINT ["top", "-b"]
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+
+COPY . .
+
+EXPOSE 10000
+
+CMD ["npm", "start"]
