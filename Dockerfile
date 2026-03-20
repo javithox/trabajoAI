@@ -1,12 +1,3 @@
-FROM node:21
-LABEL authors="VA-Alumno"
-
-WORKDIR /app
-COPY package*.json ./
-RUN npm install
-
-COPY . .
-
-EXPOSE 10000
-
-CMD ["npm", "start"]
+FROM openjdk:21
+COPY target/app.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
